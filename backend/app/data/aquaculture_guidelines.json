@@ -1,0 +1,141 @@
+[
+  {
+    "id": "rockfish",
+    "topic": "우럭 환경관리",
+    "agency": "국립수산과학원",
+    "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+    "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+    "keywords": [
+      "우럭",
+      "조피볼락",
+      "수온",
+      "저수온",
+      "고수온"
+    ],
+    "conditions": "일반 양식 조피볼락의 수온 참고 자료",
+    "text": "수온은 현장 측정값과 관측소 깊이·시각을 함께 확인하세요. 성장 단계와 사육 조건이 다르면 현장 기준을 확인하세요."
+  },
+  {
+    "id": "flounder",
+    "topic": "광어 환경관리",
+    "agency": "국립수산과학원",
+    "title": "넙치 양식기술 매뉴얼",
+    "url": "https://www.nifs.go.kr/cmmn/file/farm/farm_28.pdf",
+    "keywords": [
+      "광어",
+      "넙치",
+      "용존산소",
+      "취수",
+      "고수온",
+      "저수온"
+    ],
+    "conditions": "육상수조 및 취·배수 관리",
+    "text": "사육수 온도와 취수·배출수 용존산소를 분리해 측정하고 이상 행동을 살펴보세요."
+  },
+  {
+    "id": "sea-bream",
+    "topic": "참돔 환경관리",
+    "agency": "국립수산과학원",
+    "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+    "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+    "keywords": [
+      "참돔",
+      "저수온",
+      "월동",
+      "수온"
+    ],
+    "conditions": "일반 참돔 수온 참고 자료",
+    "text": "저수온이 이어지면 현장 수온의 추세와 섭이·유영 상태를 확인하세요. 수심과 사육 방식도 함께 확인하세요."
+  },
+  {
+    "id": "oyster",
+    "topic": "굴 환경관리",
+    "agency": "국립수산과학원",
+    "title": "주요 양식생물의 적정 사육 수온",
+    "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093",
+    "keywords": [
+      "굴",
+      "참굴",
+      "패류",
+      "고수온",
+      "저수온"
+    ],
+    "conditions": "굴 범주 일반 수온 참고 자료",
+    "text": "관측소 수온과 양성 수심의 현장 수온을 함께 확인하고 패각 반응 등 상태 변화를 점검하세요."
+  },
+  {
+    "id": "heat",
+    "topic": "고수온 대응",
+    "agency": "국립수산과학원",
+    "title": "자연재해 대비 양식장 관리 요령 발간 안내",
+    "url": "https://nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=3019",
+    "keywords": [
+      "고수온",
+      "폭염",
+      "수온상승"
+    ],
+    "conditions": "여름철 양식시설 점검",
+    "text": "고수온 특보 적용 여부를 확인하고, 현장 수온·용존산소와 시설의 용수·산소 공급 상태를 점검하세요."
+  },
+  {
+    "id": "cold",
+    "topic": "저수온 대응",
+    "agency": "국립수산과학원",
+    "title": "수산분야 기후변화 평가 백서",
+    "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+    "keywords": [
+      "저수온",
+      "한파",
+      "수온하강",
+      "월동"
+    ],
+    "conditions": "어종별 저온 한계와 현장 관리 참고",
+    "text": "현장 수온과 최근 변화, 수심, 섭이·유영 상태를 확인하세요. 취약 어종은 지역기관의 월동 관리 안내를 확인하세요."
+  },
+  {
+    "id": "oxygen",
+    "topic": "저산소 대응",
+    "agency": "국립수산과학원",
+    "title": "넙치 양식기술 매뉴얼",
+    "url": "https://www.nifs.go.kr/cmmn/file/farm/farm_28.pdf",
+    "keywords": [
+      "저산소",
+      "용존산소",
+      "산소",
+      "저산소수괴"
+    ],
+    "conditions": "육상 넙치 시설의 관측·설비 점검",
+    "text": "현장 용존산소를 측정하고 산소 공급 장비와 용수 유입을 점검하세요. 관측소 자료가 없으면 현장값을 확인하세요."
+  },
+  {
+    "id": "redtide",
+    "topic": "적조 대응",
+    "agency": "해양수산부",
+    "title": "해양수산부 적조 위기경보 및 현장 관리 안내",
+    "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=4896",
+    "keywords": [
+      "적조",
+      "특보",
+      "해역",
+      "경보"
+    ],
+    "conditions": "공식 적조 특보가 적용되는 해역",
+    "text": "기관 공지에서 적용 해역과 발표·해제 시각을 확인하세요. 지역기관 안내에 따라 대응 장비를 점검하세요."
+  },
+  {
+    "id": "inspection",
+    "topic": "현장 점검",
+    "agency": "국립수산과학원",
+    "title": "자연재해 대비 양식장 관리 요령 발간 안내",
+    "url": "https://nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=3019",
+    "keywords": [
+      "점검",
+      "확인",
+      "대응",
+      "현장",
+      "관리"
+    ],
+    "conditions": "현장 관측 및 대응 장비 확인",
+    "text": "현장 수온·용존산소, 양식생물 상태와 대응 장비를 점검하고 관측 시각을 기록하세요."
+  }
+]

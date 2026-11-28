@@ -1,0 +1,205 @@
+{
+  "observedAt": "2026-08-18T14:30:00+09:00",
+  "referenceAt": "2026-08-18T14:30:00+09:00",
+  "farms": [
+    {
+      "id": "tongyeong",
+      "name": "통영 산양 양식장",
+      "city": "통영",
+      "location": "경상남도 통영시 산양읍",
+      "coordinates": [
+        34.785,
+        128.407
+      ],
+      "species": "우럭",
+      "temperature": 26.4,
+      "oxygen": 6.2,
+      "salinity": 33.5,
+      "redTide": "미발생",
+      "tide": 0.86,
+      "observed": [
+        23.4,
+        23.8,
+        23.6,
+        24.4,
+        25.1,
+        25.5,
+        26.4
+      ],
+      "forecast": [
+        26.7,
+        27.1,
+        26.9,
+        27.5,
+        27.2,
+        27.6,
+        28
+      ]
+    },
+    {
+      "id": "geoje",
+      "name": "거제 남부 양식장",
+      "city": "거제",
+      "location": "경상남도 거제시 남부면",
+      "coordinates": [
+        34.727,
+        128.624
+      ],
+      "species": "광어",
+      "temperature": 23.9,
+      "oxygen": 7.3,
+      "salinity": 33.1,
+      "redTide": "미발생",
+      "tide": 0.72,
+      "observed": [
+        23,
+        23.2,
+        23.6,
+        23.4,
+        23.7,
+        23.6,
+        23.9
+      ],
+      "forecast": [
+        24,
+        24.1,
+        24.4,
+        24,
+        24.2,
+        24.3,
+        24.2
+      ]
+    },
+    {
+      "id": "yeosu",
+      "name": "여수 돌산 양식장",
+      "city": "여수",
+      "location": "전라남도 여수시 돌산읍",
+      "coordinates": [
+        34.607,
+        127.75
+      ],
+      "species": "참돔",
+      "temperature": 27.3,
+      "oxygen": 3.2,
+      "salinity": 32.6,
+      "redTide": "미발생",
+      "tide": 1.13,
+      "observed": [
+        24.9,
+        25,
+        25.7,
+        26.2,
+        26.8,
+        27.1,
+        27.3
+      ],
+      "forecast": [
+        27.5,
+        27.6,
+        27.9,
+        28.1,
+        28.3,
+        28.2,
+        28.4
+      ]
+    },
+    {
+      "id": "wando",
+      "name": "완도 신지 양식장",
+      "city": "완도",
+      "location": "전라남도 완도군 신지면",
+      "coordinates": [
+        34.304,
+        126.848
+      ],
+      "species": "굴",
+      "temperature": 24,
+      "oxygen": 6.8,
+      "salinity": 32.9,
+      "redTide": "미발생",
+      "tide": 1.24,
+      "observed": [
+        23.1,
+        23.5,
+        23.4,
+        23.8,
+        23.6,
+        23.9,
+        24
+      ],
+      "forecast": [
+        24.2,
+        24.4,
+        24.3,
+        24.5,
+        24.4,
+        24.6,
+        24.5
+      ]
+    },
+    {
+      "id": "busan",
+      "name": "부산 기장 양식장",
+      "city": "부산",
+      "location": "부산광역시 기장군 기장읍",
+      "coordinates": [
+        35.229,
+        129.245
+      ],
+      "species": "광어",
+      "temperature": 24.7,
+      "oxygen": 6.1,
+      "salinity": 33.7,
+      "redTide": "예비주의",
+      "tide": 0.53,
+      "observed": [
+        23.6,
+        24,
+        24.4,
+        24.1,
+        24.5,
+        24.6,
+        24.7
+      ],
+      "forecast": [
+        24.8,
+        25,
+        24.9,
+        25.3,
+        25.4,
+        25.2,
+        25.1
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "id": "temp-1",
+      "farmId": "tongyeong",
+      "title": "수온 상승 주의",
+      "detail": "통영 산양 · 수온 26.4°C",
+      "happenedAt": "2026-08-18T14:20:00+09:00",
+      "severity": "caution",
+      "kind": "temperature"
+    },
+    {
+      "id": "oxygen-1",
+      "farmId": "yeosu",
+      "title": "용존산소 저하",
+      "detail": "여수 돌산 · 용존산소 3.2 mg/L",
+      "happenedAt": "2026-08-18T13:45:00+09:00",
+      "severity": "danger",
+      "kind": "oxygen"
+    },
+    {
+      "id": "red-1",
+      "farmId": "busan",
+      "title": "적조 예비주의",
+      "detail": "부산 기장 · 예비주의 시나리오",
+      "happenedAt": "2026-08-18T12:10:00+09:00",
+      "severity": "caution",
+      "kind": "redTide"
+    }
+  ]
+}

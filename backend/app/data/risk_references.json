@@ -1,0 +1,105 @@
+{
+  "version": "2026-11-29",
+  "species": {
+    "우럭": {
+      "name": "조피볼락",
+      "optimal": [
+        12,
+        21
+      ],
+      "habitat": [
+        7,
+        26
+      ],
+      "limits": [
+        3,
+        29
+      ],
+      "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+      "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+      "conditions": "일반 양식생물 참고 범위. 성장 단계·양식 방식·노출 지속시간은 표에서 특정하지 않음. 인근 해역 수온의 참고 판정에 사용."
+    },
+    "광어": {
+      "name": "넙치",
+      "optimal": [
+        20,
+        25
+      ],
+      "habitat": [
+        8,
+        26
+      ],
+      "limits": [
+        4,
+        29
+      ],
+      "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+      "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+      "conditions": "일반 양식생물 참고 범위. 성장 단계·양식 방식·노출 지속시간은 표에서 특정하지 않음. 인근 해역 수온의 참고 판정에 사용."
+    },
+    "참돔": {
+      "name": "참돔",
+      "optimal": [
+        20,
+        28
+      ],
+      "habitat": [
+        10,
+        30
+      ],
+      "limits": [
+        6.5,
+        31
+      ],
+      "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+      "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf",
+      "conditions": "일반 양식생물 참고 범위. 성장 단계·양식 방식·노출 지속시간은 표에서 특정하지 않음. 인근 해역 수온의 참고 판정에 사용."
+    },
+    "굴": {
+      "name": "굴",
+      "optimal": [
+        15,
+        25
+      ],
+      "habitat": [
+        5,
+        27
+      ],
+      "limits": [
+        5,
+        27
+      ],
+      "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+      "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093",
+      "conditions": "일반 양식생물 참고 범위. 성장 단계·양식 방식·노출 지속시간은 표에서 특정하지 않음. 인근 해역 수온의 참고 판정에 사용."
+    }
+  },
+  "scopedEvidence": [
+    {
+      "species": "광어",
+      "kind": "oxygen",
+      "value": "5 mg/L 이상",
+      "conditions": "넙치 육상양식장 취수설계. 표층 관측소 수치를 취수 수질에 직접 적용하지 않음.",
+      "url": "https://www.nifs.go.kr/cmmn/file/farm/farm_28.pdf"
+    },
+    {
+      "species": "광어",
+      "kind": "salinity",
+      "value": "29.7~35.7‰",
+      "conditions": "적정 사육 염분 자료. 해역 psu와 노출 시간·사육수 조건을 확인하지 않고 위험 등급으로 환산하지 않음.",
+      "url": "https://www.nifs.go.kr/board/actionBoard0008View.do?BBS_ID=20250522130909479CAQ&MENU_ID=M0000054"
+    },
+    {
+      "species": "우럭",
+      "kind": "oxygen",
+      "value": "10 ppm 내외",
+      "conditions": "육상 친어 산출수조 관리 목표. 일반 양성 및 해역 데이터에는 적용하지 않음.",
+      "url": "https://www.nifs.go.kr/cmmn/file/farm/farm_02.pdf"
+    }
+  ],
+  "redTide": {
+    "title": "국립수산과학원 적조속보 및 해양수산부 적조 대응",
+    "url": "https://www.nifs.go.kr/board/actionBoard0023List.do",
+    "responseUrl": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=4896"
+  }
+}

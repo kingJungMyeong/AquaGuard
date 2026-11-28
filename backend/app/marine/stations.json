@@ -1,0 +1,40 @@
+{
+  "khoa": [
+    {
+      "code": "DT_0005",
+      "name": "부산",
+      "latitude": 35.096389,
+      "longitude": 129.035278,
+      "catalog": "https://www.data.go.kr/data/15146602/fileData.do"
+    },
+    {
+      "code": "DT_0016",
+      "name": "여수",
+      "latitude": 34.747222,
+      "longitude": 127.765556,
+      "catalog": "https://www.data.go.kr/data/15146602/fileData.do"
+    },
+    {
+      "code": "DT_0027",
+      "name": "완도",
+      "latitude": 34.315556,
+      "longitude": 126.759722,
+      "catalog": "https://www.data.go.kr/data/15146602/fileData.do"
+    },
+    {
+      "code": "DT_0029",
+      "name": "거제도",
+      "latitude": 34.801389,
+      "longitude": 128.699167,
+      "catalog": "https://www.data.go.kr/data/15146602/fileData.do"
+    },
+    {
+      "code": "DT_0014",
+      "name": "통영",
+      "latitude": 34.827778,
+      "longitude": 128.434722,
+      "catalog": "https://www.data.go.kr/data/15146602/fileData.do"
+    }
+  ],
+  "mof": []
+}

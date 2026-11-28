@@ -1,0 +1,51 @@
+# 환경변수와 로컬 설정
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# 프런트엔드
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# 로컬 실행 결과와 OS 파일
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.tsbuildinfo
+.cache/
+tmp/
+temp/
+Thumbs.db
+.DS_Store
+
+# 제출용 원본과 로컬 압축 결과
+/docs/**/*.pdf
+/docs/**/*.docx
+/docs/**/*.hwp
+/docs/**/*.hwpx
+/AquaGuard_Report_Materials.zip
+
+# 실측 자료와 데이터베이스 덤프
+/backend/data/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.dump
