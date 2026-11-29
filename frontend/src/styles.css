@@ -121,7 +121,7 @@ h2 { font-size: 1rem; font-weight: 760; }
 .chart-footer { padding: 8px 14px; border-top: 1px solid #edf1f6; }
 .chart-footer strong { color: #1767b4; }
 .empty-note { color: var(--muted); padding: 20px 15px; }
-.consult-card { overflow: hidden; display: flex; flex-direction: column; min-height: 559px; }
+.consult-card { overflow: hidden; display: flex; flex-direction: column; }
 .consult-heading { display: flex; align-items: center; gap: 8px; padding: 13px 13px; border-bottom: 1px solid #e7eef6; background: #f7fbff; }
 .consult-icon { width: 37px; height: 37px; display: grid; place-items: center; background: #e4f1fe; color: #1a76c5; border-radius: 9px; flex: 0 0 auto; }
 .consult-heading p { color: var(--muted); font-size: .75rem; }
@@ -129,7 +129,7 @@ h2 { font-size: 1rem; font-weight: 760; }
 .consult-context { display: flex; align-items: center; gap: 6px; margin: 12px 12px 1px; padding: 7px 8px; border-radius: 7px; background: #edf6ff; color: #235f93; font-weight: 750; font-size: .8125rem; }
 .context-dot { width: 7px; height: 7px; border-radius: 50%; background: #2181ca; }
 .context-species { margin-left: auto; white-space: nowrap; }
-.chat-stream { flex: 1; min-height: 210px; max-height: 345px; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.chat-stream { flex: 1; min-height: 85px; max-height: min(62vh, 620px); overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .message-row { display: flex; align-items: flex-start; gap: 6px; }
 .message-icon { flex: 0 0 24px; width: 24px; height: 24px; color: #1b76bd; background: #eaf5ff; border-radius: 7px; display: grid; place-items: center; }
 .message { padding: 8px 9px; border: 1px solid #e5edf6; border-radius: 3px 8px 8px; background: #f5f9fd; color: #324d69; font-size: .875rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
@@ -152,7 +152,7 @@ h2 { font-size: 1rem; font-weight: 760; }
 .site-footer { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 17px 0; color: var(--muted); font-size: .8125rem; text-align: center; }
 .site-footer svg { flex: 0 0 auto; }
 .secondary-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: start; gap: 15px; }
-.secondary-chat { max-width: 620px; }
+.secondary-chat { max-width: 960px; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-size: .875rem; }
 th, td { padding: 11px 13px; border-top: 1px solid #eaf0f6; }
@@ -173,7 +173,6 @@ thead, .active-row { background: #f2f8ff; }
 @media (max-width: 900px) {
   .dashboard { grid-template-columns: minmax(225px,.85fr) minmax(315px,1.2fr); }
   .dashboard-right { grid-column: 1 / -1; }
-  .consult-card { min-height: 420px; }
   .header-inner { gap: 13px; }
   .main-nav a { padding: 8px; }
   .page-heading { align-items: start; flex-direction: column; }
@@ -225,12 +224,13 @@ thead, .active-row { background: #f2f8ff; }
 .risk-evidence ul, .evaluation-limitations, .evaluation-days { padding: 0 15px; }
 .risk-evidence li, .evaluation-limitations li, .evaluation-days li { margin: 6px 0; }
 .forecast-evaluation .panel-heading p { color: var(--muted); font-size: .88rem; }
-.chat-answer { min-width: 0; overflow-wrap: anywhere; }
+.chat-answer { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .chat-answer-block { margin: 7px 0; }
 .chat-answer-block h3 { font-size: .9rem; margin: 0 0 5px; }
 .chat-answer ul { margin: 4px 0; padding-left: 18px; list-style: disc; }
 .chat-answer li { margin: 3px 0; }
 .chat-answer details { margin-top: 6px; font-size: .82rem; }
+.chat-execution ol { list-style: decimal; padding-left: 24px; }
 .chat-answer summary { cursor: pointer; color: var(--blue); }
 .chat-answer a { text-decoration: underline; }
 .consult-context button:disabled { opacity: .45; }

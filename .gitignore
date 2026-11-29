@@ -42,6 +42,11 @@ Thumbs.db
 /docs/**/*.hwp
 /docs/**/*.hwpx
 /AquaGuard_Report_Materials.zip
+/submission/
+*.mp4
+*.mov
+*.webm
+*.mkv
 
 # 실측 자료와 데이터베이스 덤프
 /backend/data/

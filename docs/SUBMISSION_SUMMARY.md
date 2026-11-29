@@ -1,5 +1,9 @@
 # AquaGuard 제출용 결과 요약
 
+## V2 후속 자료
+
+코드의 V2 브랜치에는 LangGraph 실행 경로, LangChain ChatOllama, 근거 검증·추가 조회 및 상담 UI가 포함됩니다. 보고서나 시연 자료를 갱신할 때 실제 실행 경로, 복합 질문의 도구별 결과, 용존산소·적조 한계, V1/V2 응답 시간 비교를 포함할 수 있습니다. 아래 본문의 수치와 시연 자료는 기존 완성본의 기록입니다. [V2 고도화 보고서](AGENT_UPGRADE_REPORT.md) · [실측 증빙](AGENT_BENCHMARK_REPORT.md)
+
 - 국문명 · 해양환경 데이터 기반 AI 양식장 위험 예측 및 대응 에이전트
 - 영문명 · AquaGuard — AI Agent for Aquaculture Risk Forecasting and Response Using Marine Environmental Data
 - 검증 기준일 · 2026년 11월 29일 KST

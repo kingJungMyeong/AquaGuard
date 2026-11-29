@@ -51,13 +51,13 @@ def live_risk(farm, species, environment, now, *, read_saved=False):
     return saved_risk(farm.id, result.species, fingerprint, result) if read_saved else result
 
 
-def live_forecast(live, farm):
+def live_forecast(live, farm, *, persist=True):
     evaluation = forecast_for(farm, live.now)
     predicted = tuple(item.value for item in evaluation.days) if evaluation else ()
     released = any(value is not None for value in predicted)
     if evaluation:
         retained = archived_history(farm, live.now, days=91)
-        if retained:
+        if retained and persist:
             run_id = write_forecast(evaluation, retained[0].station, live.now)
             evaluation = forecast_evaluation(run_id, evaluation)
         end = evaluation.dataEnd

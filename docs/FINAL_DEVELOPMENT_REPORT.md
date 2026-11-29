@@ -1,5 +1,11 @@
 # AquaGuard 최종 개발 보고서
 
+## V2 후속 개발
+
+LIVE 상담에 LangGraph 상태 그래프와 LangChain ChatOllama를 적용했습니다. 복합 질문마다 필요한 근거를 확인하고, 도구가 누락되면 제한 안에서 추가 조회합니다. 관측과 예측, 자료 제약, 공식 지침과 출처를 각각 표시합니다. 90개 백엔드 테스트, 프런트엔드 빌드 및 Edge 헤드리스의 LIVE·DEMO 화면을 확인했습니다. 아래 본문은 기존 완성본의 개발·평가 기록입니다. [V2 아키텍처](LANGGRAPH_ARCHITECTURE.md) · [비교 결과](AGENT_BENCHMARK_REPORT.md)
+
+최종 공개 검증은 동일 LIVE 질문 9개를 버전별 3회씩 실행했습니다. 필요 근거는 V1에서 24/27건, V2에서 27/27건 확보했으며 상담 시간 중앙값은 1.854초에서 3.170초로 증가했습니다. [반복 측정 자료](agent-verification/release-benchmark.json) · [보고서용 구조도](agent-verification/langgraph-v2.png)
+
 2026년 11월 29일 KST 로컬 검증을 기준으로 정리했습니다.
 
 ## 프로젝트와 개발 환경

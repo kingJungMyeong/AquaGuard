@@ -1,13 +1,14 @@
 from dataclasses import dataclass, field
-from typing import Annotated
+from typing import Annotated, get_args
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agent.knowledge import search
 from app.database.readings import daily_history, stored_alerts
-from app.marine.integration import live_environment, live_forecast, live_risk
-from app.marine.types import KST
-from app.services.live_risk import red_tide_status
+from app.marine.integration import live_environment, live_forecast
+from app.marine.types import KST, Reading
+from app.models.monitoring import Species
+from app.services.live_risk import assess_live, red_tide_status
 
 LEVELS = {"normal": "정상", "caution": "주의", "danger": "위험", "unknown": "판단 보류"}
 MEASUREMENTS = {"temperature": "수온", "oxygen": "용존산소", "salinity": "염분", "tide": "조위"}
@@ -71,6 +72,7 @@ class Block:
     lines: list[str]
     sources: list[tuple[str, str]] = field(default_factory=list)
     farms: tuple[str, ...] = ()
+    observations: list[tuple[str, str, Reading]] = field(default_factory=list)
 
 
 class FarmNotFound(Exception):
@@ -91,7 +93,10 @@ class FarmTools:
         raise FarmNotFound
 
     def risk(self, farm, environment):
-        return live_risk(farm, self.species if farm.id == self.selected.id else None, environment, self.live.now, read_saved=True)
+        return assess_live(farm, self.species, environment, self.live.now)
+
+    def observations(self, farm, environment):
+        return [(farm.id, metric, reading) for metric, reading in (environment.readings or {}).items()]
 
     def environment_line(self, farm):
         environment = live_environment(self.live, farm)
@@ -138,7 +143,7 @@ class FarmTools:
                 site = self.farm(farm_id)
                 env = live_environment(self.live, site)
                 refs.extend(sources_for((env.readings or {}).values()))
-                refs.extend((e.sourceTitle, e.sourceUrl) for e in live_risk(site, None, env, self.live.now).evidence
+                refs.extend((e.sourceTitle, e.sourceUrl) for e in assess_live(site, None, env, self.live.now).evidence
                             if e.sourceTitle and e.sourceUrl and e.status in ("caution", "danger"))
             return Block("현재 위험 알림", lines, refs,
                          farms=(farm.id,) if farm else ())
@@ -146,14 +151,17 @@ class FarmTools:
             farms = [self.farm(item) for item in dict.fromkeys(args.farm_ids)]
             if len({farm.id for farm in farms}) < 2:
                 raise FarmNotFound
-            lines, refs = [], []
+            lines, refs, observations = [], [], []
             for farm in farms:
                 environment, summary, citations = self.environment_line(farm)
-                result = self.risk(farm, environment)
-                lines.append(f"{farm.name} · {result.species} · {LEVELS[result.risk]} · {summary}")
+                assessments = [assess_live(farm, species, environment, self.live.now) for species in get_args(Species)]
+                levels = " / ".join(f"{result.species} {LEVELS[result.risk]}" for result in assessments)
+                lines.append(f"{farm.name} · {levels} · {summary}")
                 refs.extend(citations)
-                refs.extend((e.sourceTitle, e.sourceUrl) for e in result.evidence if e.sourceTitle and e.sourceUrl and e.value is not None)
-            return Block("인근 관측소 자료 비교", lines, refs, tuple(f.id for f in farms))
+                refs.extend((e.sourceTitle, e.sourceUrl) for result in assessments for e in result.evidence
+                            if e.sourceTitle and e.sourceUrl and e.value is not None)
+                observations.extend(self.observations(farm, environment))
+            return Block("인근 관측소 자료 비교", lines, refs, tuple(f.id for f in farms), observations)
 
         farm = self.farm(args.farm_id)
         ids = (farm.id,)
@@ -167,8 +175,9 @@ class FarmTools:
                          for item in recent]
                 return Block("저장된 일별 수온 이력", lines or [("저장소를 조회할 수 없습니다." if values is None
                              else "조회 기간 내 가까운 관측소의 저장 수온이 없습니다.")], sources_for(recent), ids)
-            _, summary, citations = self.environment_line(farm)
-            return Block(f"{farm.name} 인근 관측소", [summary, "양식장 내부 센서 측정값은 제공되지 않습니다."], citations, ids)
+            environment, summary, citations = self.environment_line(farm)
+            return Block(f"{farm.name} 인근 관측소", [summary, "양식장 내부 센서 측정값은 제공되지 않습니다."],
+                         citations, ids, self.observations(farm, environment))
         if name == "analyze_farm_risk":
             env = live_environment(self.live, farm)
             risk = self.risk(farm, env)
@@ -180,9 +189,10 @@ class FarmTools:
                 lines.append(f"인근 {recorded.station.name} 수온 {recorded.value:g} {recorded.unit} · {stamp(recorded.observedAt)}")
             lines.extend(risk.checks[:1])
             return Block(f"{farm.name} 위험도", lines, sources_for((env.readings or {}).values()) +
-                         [(e.sourceTitle, e.sourceUrl) for e in risk.evidence if e.sourceTitle and e.sourceUrl and e.value is not None], ids)
+                         [(e.sourceTitle, e.sourceUrl) for e in risk.evidence if e.sourceTitle and e.sourceUrl and e.value is not None],
+                         ids, self.observations(farm, env))
         if name == "get_temperature_forecast":
-            forecast = live_forecast(self.live, farm)
+            forecast = live_forecast(self.live, farm, persist=False)
             evaluation = forecast.evaluation
             if not evaluation or not any(item.value is not None for item in evaluation.days):
                 return Block(f"{farm.name} 수온 예측", ["예측 판단 보류 · 사용할 수 있는 모델 예측값이 없습니다."], farms=ids)

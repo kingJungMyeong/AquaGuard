@@ -1,5 +1,22 @@
 # AquaGuard 테스트 보고서
 
+## 2026-11-30 · V2 LangGraph 상담
+
+| 확인 항목 | 결과 |
+| --- | --- |
+| V1 자동 테스트 | 82개 통과, 실패 0개. 기본 pytest 임시 폴더 권한 문제는 가상환경 안의 테스트 전용 폴더로 변경해 재실행했습니다. |
+| V2 자동 테스트 | 90개 통과, 실패 0개. 조건부 분기, 복수 도구, 추가 조회와 중복·시간 제한, 인자 검증, 미등록 지점, 관측 충돌·결측, 장애 복구, 요청 간 격리, API 호환, 4종 비교를 확인했습니다. 모델은 테스트 대역을 사용했습니다. |
+| 프런트엔드 | TypeScript 검사와 Vite 프로덕션 빌드 통과. |
+| 실제 Ollama | 로컬 Qwen의 ChatOllama 도구 호출과 JSON 구조 응답을 확인했습니다. LIVE에서 동일 질문 비교를 별도로 수행했습니다. |
+| Edge 헤드리스 | LIVE·DEMO 메뉴 5개, 양식장 5개와 지도 마커, 위험 알림 필터, 상담을 확인했습니다. LIVE 복합 질문에서 모델·그래프·도구·출처를 확인했고 390px 화면의 가로 넘침을 검사했습니다. |
+| 로컬 서비스 | 기존 배치 파일로 실행해 FastAPI, React, PostgreSQL, Ollama 및 Vite 프록시의 준비를 확인했습니다. |
+
+`backend`에서 `python -m pytest -q -p no:cacheprovider --basetemp .venv/pytest-v2-report`로 자동 테스트를 재현합니다. [실제 모델 측정 및 증빙](AGENT_BENCHMARK_REPORT.md)
+
+최종 공개 검증에서 Windows Python 3.13.2의 새 가상환경에 `requirements.txt`만 설치했습니다. `pip check`에서 의존성 충돌 0건, 전체 pytest에서 90개 통과를 확인했습니다. TypeScript 및 Vite 프로덕션 빌드도 재통과했습니다. V1 복구 태그는 `v1-recovery`입니다.
+
+최종 LIVE 헤드리스 검증에서는 브라우저가 받은 `/api/chat` 응답의 노드 순서, 도구 목록 및 성공 상태를 같은 상담의 화면과 대조했습니다. [API와 화면 대조 기록](agent-verification/release-ui-trace.json) · [화면 캡처](agent-verification/live-execution.png)
+
 ## 2026-11-29 · 초기 설정
 
 | 확인 항목 | 방법 | 결과 |

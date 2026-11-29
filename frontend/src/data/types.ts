@@ -96,16 +96,31 @@ export interface SpeciesCatalog {
   }[]
 }
 
+export interface ChatToolCall {
+  name: string
+  farmIds: readonly string[]
+  outcome: 'ok' | 'not-found' | 'error'
+}
+
 export interface ChatAnswer {
   farmId: string
   species: Species
   answer: string
   model: string | null
   sources: readonly { title: string; url: string }[]
-  toolCalls: readonly { name: string; farmIds: readonly string[]; outcome: string }[]
+  toolCalls: readonly ChatToolCall[]
   fallbackReason: string | null
   elapsedMs: number | null
   mode: 'demo-rules' | 'live-summary-unverified' | 'ollama-tools' | 'rules-fallback'
+  execution?: {
+    framework: 'LangGraph'
+    integration: 'LangChain'
+    model: string | null
+    steps: readonly string[]
+    rounds: number
+    limitations: readonly string[]
+    fallbackToolCalls: readonly ChatToolCall[]
+  } | null
 }
 
 export interface Reading {

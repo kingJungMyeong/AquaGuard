@@ -1,0 +1,191 @@
+{
+  "databaseStatus": "connected",
+  "sources": [
+    {
+      "id": "khoa",
+      "callSucceeded": true,
+      "dataReceived": true,
+      "status": "partial"
+    },
+    {
+      "id": "mof",
+      "callSucceeded": true,
+      "dataReceived": true,
+      "status": "unmatched"
+    },
+    {
+      "id": "nifs_coastal",
+      "callSucceeded": true,
+      "dataReceived": false,
+      "status": "empty"
+    },
+    {
+      "id": "nifs_realtime",
+      "callSucceeded": true,
+      "dataReceived": true,
+      "status": "ok"
+    },
+    {
+      "id": "nifs_redtide",
+      "callSucceeded": true,
+      "dataReceived": false,
+      "status": "empty"
+    },
+    {
+      "id": "nifs_fishery",
+      "callSucceeded": true,
+      "dataReceived": false,
+      "status": "empty"
+    }
+  ],
+  "forecastDays": 7,
+  "list": {
+    "mode": "ollama-tools",
+    "tools": [
+      {
+        "name": "get_farm_list",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "execution": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "sources": []
+  },
+  "basis": {
+    "mode": "ollama-tools",
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "execution": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment",
+        "analyze_farm_risk"
+      ],
+      "fallbackToolCalls": []
+    },
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ]
+  },
+  "oxygen": {
+    "mode": "ollama-tools",
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "execution": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment",
+        "get_redtide_status"
+      ],
+      "fallbackToolCalls": []
+    },
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ]
+  },
+  "archiveAvailable": true,
+  "ollamaOffline": {
+    "mode": "rules-fallback",
+    "execution": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "recover"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": [
+        {
+          "name": "get_farm_environment",
+          "farmIds": [
+            "tongyeong"
+          ],
+          "outcome": "ok"
+        }
+      ]
+    }
+  }
+}

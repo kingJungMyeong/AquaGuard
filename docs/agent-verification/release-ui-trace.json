@@ -1,0 +1,46 @@
+{
+  "mode": "ollama-tools",
+  "apiSteps": [
+    "analyze",
+    "select_tools",
+    "execute_tools",
+    "verify_evidence",
+    "select_tools",
+    "execute_tools",
+    "verify_evidence",
+    "compose"
+  ],
+  "renderedSteps": [
+    "질문과 양식장 확인",
+    "모델의 도구 선택",
+    "도구 실행",
+    "근거 확인",
+    "모델의 도구 선택",
+    "도구 실행",
+    "근거 확인",
+    "답변 구성"
+  ],
+  "tools": [
+    {
+      "name": "get_temperature_forecast",
+      "farmIds": [
+        "tongyeong"
+      ],
+      "outcome": "ok"
+    },
+    {
+      "name": "search_aquaculture_guidelines",
+      "farmIds": [],
+      "outcome": "ok"
+    },
+    {
+      "name": "get_farm_environment",
+      "farmIds": [
+        "tongyeong"
+      ],
+      "outcome": "ok"
+    }
+  ],
+  "rounds": 2,
+  "menuCount": 5
+}

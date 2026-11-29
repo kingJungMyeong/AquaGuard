@@ -1,5 +1,9 @@
 # AquaGuard Ollama AI 에이전트 보고서
 
+## V2 상담
+
+V2의 LIVE 상담은 컴파일된 LangGraph에 요청을 전달하고 LangChain ChatOllama로 모델 도구 호출 및 구조화 응답을 수행합니다. Pydantic은 허용 도구와 인자를 검증하고, 서버는 증거 블록의 관측·예측·지침을 그대로 사용합니다. 상담 화면은 실행 노드와 추가 조회, 모델 도구 및 대체 조회의 상태를 표시합니다. 아래 직접 HTTPX 연동과 실행 기록은 V1 개발 당시의 기록입니다. [V2 구조](LANGGRAPH_ARCHITECTURE.md) · [V2 검증](AGENT_BENCHMARK_REPORT.md)
+
 ## 구성
 
 로컬 Ollama의 `qwen3.5:4b-q4_K_M`를 `http://127.0.0.1:11434`에서 사용합니다. `ollama ps`에서 모델 크기 3.1 GB, 100% GPU, 문맥 4096을 확인했습니다. FastAPI는 HTTPX로 공식 API를 호출합니다. [도구 호출 가이드](https://docs.ollama.com/capabilities/tool-calling) · [채팅 API](https://docs.ollama.com/api/chat)

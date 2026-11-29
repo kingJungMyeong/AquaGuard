@@ -1,5 +1,4 @@
 from threading import BoundedSemaphore
-from time import monotonic
 
 import httpx
 
@@ -25,40 +24,3 @@ def status(settings):
                 "state": "ready" if installed else "missing-model"}
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         return {**base, "connected": False, "installed": False, "state": "unavailable"}
-
-
-class Ollama:
-    def __init__(self, settings, client, deadline=None):
-        self.settings, self.client = settings, client
-        self.deadline = deadline or monotonic() + TIME_BUDGET
-
-    def chat(self, messages, *, tools=None, schema=None):
-        remaining = self.deadline - monotonic()
-        if remaining <= 0:
-            raise AgentError("timeout")
-        body = {
-            "model": self.settings.model, "messages": messages, "stream": False, "think": False,
-            "keep_alive": "10m", "options": {"num_ctx": self.settings.context, "num_predict": 256 if tools else 96,
-                                            "temperature": 0, "seed": 21},
-        }
-        if tools:
-            body["tools"] = tools
-        if schema:
-            body["format"] = schema
-        try:
-            response = self.client.post(self.settings.url + "/api/chat", json=body,
-                                        timeout=httpx.Timeout(remaining, connect=min(2.0, remaining)))
-            response.raise_for_status()
-            payload = response.json()
-            message = payload["message"]
-            if payload.get("done") is not True or message.get("role") != "assistant":
-                raise AgentError("invalid-response")
-            # thinking을 보관하거나 다음 요청 또는 UI로 보내지 않습니다.
-            return {"role": "assistant", "content": message.get("content", ""),
-                    "tool_calls": message.get("tool_calls") or []}
-        except httpx.TimeoutException:
-            raise AgentError("timeout") from None
-        except httpx.HTTPStatusError as error:
-            raise AgentError("missing-model" if error.response.status_code == 404 else "model-error") from None
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-            raise AgentError("unavailable") from None

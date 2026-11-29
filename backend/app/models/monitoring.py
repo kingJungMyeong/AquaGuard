@@ -133,7 +133,17 @@ class ChatSource(BaseModel):
 class ChatToolCall(BaseModel):
     name: str
     farmIds: list[str]
-    outcome: Literal["ok", "not-found"]
+    outcome: Literal["ok", "not-found", "error"]
+
+
+class ChatExecution(BaseModel):
+    framework: Literal["LangGraph"]
+    integration: Literal["LangChain"]
+    model: str | None = None
+    steps: list[str]
+    rounds: int
+    limitations: list[str]
+    fallbackToolCalls: list[ChatToolCall]
 
 
 class ChatAnswer(BaseModel):
@@ -146,3 +156,4 @@ class ChatAnswer(BaseModel):
     toolCalls: list[ChatToolCall] = Field(default_factory=list)
     fallbackReason: str | None = None
     elapsedMs: int | None = None
+    execution: ChatExecution | None = None

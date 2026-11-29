@@ -102,7 +102,9 @@ LIVE 화면은 우럭·광어·참돔·굴의 공식 자료에 수록된 수온 
 
 `backend/.env`의 상담 설정은 `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL=http://127.0.0.1:11434`, `OLLAMA_MODEL=qwen3.5:4b-q4_K_M`, `OLLAMA_NUM_CTX=4096`, `AI_AGENT_ENABLED=true`입니다. 설정 변경 후 FastAPI를 다시 시작합니다.
 
-LIVE 화면에서 상담을 열면 연결·모델 상태를 확인할 수 있습니다. 응답 아래에서 실제 도구 호출과 출처를 펼칠 수 있습니다. 연결 문제가 생겼을 때는 규칙 기반 모드가 표시됩니다. 이전 질문 3개를 문맥으로 활용하며, 메뉴 이동 후에도 현재 탭의 대화는 유지됩니다. 상담 헤더에서 초기화할 수 있습니다. [AI 에이전트 및 실제 시험 결과](docs/AI_AGENT_REPORT.md)
+V2의 LIVE 상담은 FastAPI에서 LangGraph를 실행하고 LangChain ChatOllama로 도구를 선택합니다. 응답 아래에서 그래프 실행 단계, 추가 조회, 도구 성공·실패 및 출처를 펼칠 수 있습니다. 연결 문제가 생겼을 때는 규칙 기반 모드와 대체 조회가 표시됩니다. 이전 질문 최대 3개를 문맥으로 활용하며, 메뉴 이동 후에도 현재 탭의 대화는 유지됩니다. 상담 헤더에서 초기화할 수 있습니다. 기존 환경을 업데이트할 때는 백엔드 가상환경에서 `python -m pip install -r requirements.txt`를 실행하고 서버를 다시 시작합니다. [실행 구조](docs/LANGGRAPH_ARCHITECTURE.md) · [LIVE 비교 결과](docs/AGENT_BENCHMARK_REPORT.md)
+
+LIVE 상담을 재현하려면 `backend/.env`에서 `DATA_MODE=live`와 위 Ollama 설정을 적용하고 `start_aquaguard.bat`를 실행합니다. AI 상담에서 현재 환경·7일 수온 전망·대응 추천 질문을 선택한 뒤 **에이전트 실행 단계**와 **실제 모델 도구 호출**을 펼칩니다. `POST /api/chat`의 `data.execution.steps`에 같은 단계가 순서대로 반환됩니다. [그래프 SVG](docs/agent-verification/langgraph-v2.svg) · [보고서용 PNG](docs/agent-verification/langgraph-v2.png)
 
 ## PostgreSQL 저장소
 

@@ -1,0 +1,2375 @@
+[
+  {
+    "sample": 1,
+    "scenario": "risk",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3112,
+    "agentMs": 2641,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 1,
+    "scenario": "compare",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2290,
+    "agentMs": 1909,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 207
+  },
+  {
+    "sample": 1,
+    "scenario": "forecast",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2167,
+    "agentMs": 1814,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "combined",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4378,
+    "agentMs": 3913,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "priority",
+    "version": "V1",
+    "http": 200,
+    "mode": "rules-fallback",
+    "status": "partial",
+    "endToEndMs": 408,
+    "agentMs": 1,
+    "tools": [],
+    "coverage": false,
+    "trace": null,
+    "fallback": "양식장 확인 필요",
+    "sources": [],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "oxygen_red_tide",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2654,
+    "agentMs": 2244,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "guidance",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2308,
+    "agentMs": 1854,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "follow_up",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2323,
+    "agentMs": 1942,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "history",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2723,
+    "agentMs": 2235,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 1,
+    "scenario": "risk",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3399,
+    "agentMs": 2891,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "analyze_farm_risk"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 231
+  },
+  {
+    "sample": 1,
+    "scenario": "compare",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3448,
+    "agentMs": 2997,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "compare_farms"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 232
+  },
+  {
+    "sample": 1,
+    "scenario": "forecast",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4200,
+    "agentMs": 3633,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 233
+  },
+  {
+    "sample": 1,
+    "scenario": "combined",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 6608,
+    "agentMs": 6166,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [
+        "get_farm_environment",
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 233
+  },
+  {
+    "sample": 1,
+    "scenario": "priority",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 5767,
+    "agentMs": 5254,
+    "tools": [
+      {
+        "name": "get_risk_alerts",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 1,
+    "scenario": "oxygen_red_tide",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3473,
+    "agentMs": 2838,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment",
+        "get_redtide_status"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 1,
+    "scenario": "guidance",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3963,
+    "agentMs": 3340,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 1,
+    "scenario": "follow_up",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3823,
+    "agentMs": 3170,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 1,
+    "scenario": "history",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3371,
+    "agentMs": 2952,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "risk",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4124,
+    "agentMs": 3537,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "analyze_farm_risk"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 232
+  },
+  {
+    "sample": 2,
+    "scenario": "compare",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3464,
+    "agentMs": 3061,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "compare_farms"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 233
+  },
+  {
+    "sample": 2,
+    "scenario": "forecast",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4001,
+    "agentMs": 3667,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 2,
+    "scenario": "combined",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 5919,
+    "agentMs": 5540,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [
+        "get_farm_environment",
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 2,
+    "scenario": "priority",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 5166,
+    "agentMs": 4784,
+    "tools": [
+      {
+        "name": "get_risk_alerts",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "oxygen_red_tide",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3323,
+    "agentMs": 2839,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment",
+        "get_redtide_status"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "guidance",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3837,
+    "agentMs": 3455,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "follow_up",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3532,
+    "agentMs": 3141,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "history",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3629,
+    "agentMs": 3055,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 2,
+    "scenario": "risk",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2858,
+    "agentMs": 2331,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 204
+  },
+  {
+    "sample": 2,
+    "scenario": "compare",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2235,
+    "agentMs": 1854,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 204
+  },
+  {
+    "sample": 2,
+    "scenario": "forecast",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2181,
+    "agentMs": 1785,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "combined",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4334,
+    "agentMs": 3965,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "priority",
+    "version": "V1",
+    "http": 200,
+    "mode": "rules-fallback",
+    "status": "partial",
+    "endToEndMs": 331,
+    "agentMs": 1,
+    "tools": [],
+    "coverage": false,
+    "trace": null,
+    "fallback": "양식장 확인 필요",
+    "sources": [],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "oxygen_red_tide",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2621,
+    "agentMs": 2178,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "guidance",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2115,
+    "agentMs": 1672,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "follow_up",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2190,
+    "agentMs": 1771,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 2,
+    "scenario": "history",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2184,
+    "agentMs": 1812,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 206
+  },
+  {
+    "sample": 3,
+    "scenario": "risk",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2392,
+    "agentMs": 1916,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 207
+  },
+  {
+    "sample": 3,
+    "scenario": "compare",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2147,
+    "agentMs": 1803,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 208
+  },
+  {
+    "sample": 3,
+    "scenario": "forecast",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2204,
+    "agentMs": 1773,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "combined",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3569,
+    "agentMs": 3202,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "priority",
+    "version": "V1",
+    "http": 200,
+    "mode": "rules-fallback",
+    "status": "partial",
+    "endToEndMs": 433,
+    "agentMs": 0,
+    "tools": [],
+    "coverage": false,
+    "trace": null,
+    "fallback": "양식장 확인 필요",
+    "sources": [],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "oxygen_red_tide",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2354,
+    "agentMs": 1954,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "guidance",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2051,
+    "agentMs": 1660,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "follow_up",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2058,
+    "agentMs": 1683,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "history",
+    "version": "V1",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 2291,
+    "agentMs": 1773,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": null,
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 209
+  },
+  {
+    "sample": 3,
+    "scenario": "risk",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3399,
+    "agentMs": 3032,
+    "tools": [
+      {
+        "name": "analyze_farm_risk",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "analyze_farm_risk"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 230
+  },
+  {
+    "sample": 3,
+    "scenario": "compare",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3366,
+    "agentMs": 2958,
+    "tools": [
+      {
+        "name": "compare_farms",
+        "farmIds": [
+          "tongyeong",
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "compare_farms"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 230
+  },
+  {
+    "sample": 3,
+    "scenario": "forecast",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3938,
+    "agentMs": 3591,
+    "tools": [
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 233
+  },
+  {
+    "sample": 3,
+    "scenario": "combined",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 6220,
+    "agentMs": 5858,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_temperature_forecast",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [
+        "get_farm_environment",
+        "get_temperature_forecast"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 233
+  },
+  {
+    "sample": 3,
+    "scenario": "priority",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 4945,
+    "agentMs": 4600,
+    "tools": [
+      {
+        "name": "get_risk_alerts",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 2,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      },
+      {
+        "title": "수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 주요 양식생물 적정 사육 수온 표 (2012)",
+        "url": "https://www.nifs.go.kr/news/actionNewsView.do?MENU_ID=M0000307&NEWS_SEQ=1093"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 3,
+    "scenario": "oxygen_red_tide",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3218,
+    "agentMs": 2872,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      },
+      {
+        "name": "get_redtide_status",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment",
+        "get_redtide_status"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 3,
+    "scenario": "guidance",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3802,
+    "agentMs": 3449,
+    "tools": [
+      {
+        "name": "search_aquaculture_guidelines",
+        "farmIds": [],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      },
+      {
+        "title": "국립수산과학원 · 수산분야 기후변화 평가 백서 표 3-3-1",
+        "url": "https://www.nifs.go.kr/cmmn/file/climatechange_03.pdf"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 234
+  },
+  {
+    "sample": 3,
+    "scenario": "follow_up",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3479,
+    "agentMs": 3116,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "geoje"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [
+        "get_farm_environment"
+      ],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립수산과학원 해양관측·적조 API",
+        "url": "https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do"
+      },
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  },
+  {
+    "sample": 3,
+    "scenario": "history",
+    "version": "V2",
+    "http": 200,
+    "mode": "ollama-tools",
+    "status": "partial",
+    "endToEndMs": 3404,
+    "agentMs": 2996,
+    "tools": [
+      {
+        "name": "get_farm_environment",
+        "farmIds": [
+          "tongyeong"
+        ],
+        "outcome": "ok"
+      }
+    ],
+    "coverage": true,
+    "trace": {
+      "framework": "LangGraph",
+      "integration": "LangChain",
+      "model": "qwen3.5:4b-q4_K_M",
+      "steps": [
+        "analyze",
+        "select_tools",
+        "execute_tools",
+        "verify_evidence",
+        "compose"
+      ],
+      "rounds": 1,
+      "limitations": [],
+      "fallbackToolCalls": []
+    },
+    "fallback": null,
+    "sources": [
+      {
+        "title": "국립해양조사원 조위관측 API",
+        "url": "https://www.data.go.kr/data/15155508/openapi.do"
+      }
+    ],
+    "gpuMiB": 3765,
+    "pythonWorkingSetMiB": 235
+  }
+]

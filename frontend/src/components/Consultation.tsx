@@ -1,10 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Bot, Info, RotateCcw, Send, Sparkles } from 'lucide-react'
-import type { AgentStatus, ChatTurn, FarmIdentity, Species } from '../data/types'
+import type { AgentStatus, ChatToolCall, ChatTurn, FarmIdentity, Species } from '../data/types'
 import { fetchAgentStatus, sendQuestion } from '../api/client'
 
 const questions = ['현재 위험 단계는?', '용존산소는 어떤가요?', '향후 수온 추세는?', '현재 적조가 발생했나요?']
+const liveQuestions = [
+  '현재 환경과 향후 7일 수온 전망을 분석하고 필요한 대응 방법을 알려줘.',
+  '통영과 거제의 수온 및 어종별 위험도를 비교해 줘.',
+  '전체 시연 양식장 중 우선 확인이 필요한 곳과 그 이유를 알려줘.',
+  '현재 용존산소와 적조 발생 여부를 확인해 줘.',
+]
+const stepLabels: Record<string, string> = {
+  analyze: '질문과 양식장 확인', select_tools: '모델의 도구 선택', execute_tools: '도구 실행',
+  verify_evidence: '근거 확인', compose: '답변 구성', recover: '규칙 기반 응답 구성',
+}
+const outcomeLabels = { ok: '성공', 'not-found': '양식장 없음', error: '조회 실패' }
+
+function ToolCalls({ calls, title }: { calls: readonly ChatToolCall[]; title: string }) {
+  if (!calls.length) return null
+  return <details><summary>{title} ({calls.length})</summary>
+    <ul>{calls.map((call, index) => <li key={index}>{call.name}
+      {call.farmIds.length > 0 && ` · ${call.farmIds.join(', ')}`} · {outcomeLabels[call.outcome]}</li>)}</ul>
+  </details>
+}
 const statusLabels: Record<string, string> = {
   ready: 'Ollama 연결됨', disabled: '규칙 상담', unavailable: 'Ollama 연결 끊김',
   configuration: 'Ollama 설정 확인', 'missing-model': '모델 설치 확인',
@@ -102,10 +121,16 @@ export default function Consultation({ farm, species, isDemo, turns, onTurns }: 
             <ul>{answer.sources.map(source => <li key={source.title + source.url}>
               <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul>
           </details>}
-          {!!answer.toolCalls.length && <details><summary>실제 도구 호출 ({answer.toolCalls.length})</summary>
-            <ul>{answer.toolCalls.map((call, i) => <li key={i}>{call.name}
-              {call.farmIds.length ? ` · ${call.farmIds.join(', ')}` : ''}{call.outcome !== 'ok' && ' · 양식장 없음'}</li>)}</ul>
+          {answer.execution && <details className="chat-execution"><summary>에이전트 실행 단계</summary>
+            <p>AI Agent Framework · {answer.execution.framework}<br />
+              LLM Integration · {answer.execution.integration}
+              {answer.execution.model && <><br />Model · {answer.execution.model}</>}</p>
+            <ol>{answer.execution.steps.map((step, index) => <li key={index}>{stepLabels[step] ?? step}</li>)}</ol>
+            <p>추가 도구 선택 {Math.max(0, answer.execution.rounds - 1)}회</p>
+            {answer.execution.limitations.length > 0 && <p>자료 제약 · {answer.execution.limitations.join(', ')}</p>}
           </details>}
+          <ToolCalls calls={answer.toolCalls} title="실제 모델 도구 호출" />
+          {answer.execution && <ToolCalls calls={answer.execution.fallbackToolCalls} title="규칙 기반 조회" />}
         </div></div>
       </div>)}
       {pending && <p className="meta" role="status">도구를 조회하고 답변을 생성하는 중입니다.</p>}
@@ -113,7 +138,7 @@ export default function Consultation({ farm, species, isDemo, turns, onTurns }: 
     <div className="chat-controls">
       {error && <p className="chat-error" role="alert">{error}</p>}
       <p className="prompt-label"><Sparkles size={15} /> 추천 질문</p>
-      <div className="prompts">{questions.map(question => <button type="button" key={question} disabled={pending} onClick={() => void ask(question)}>{question}</button>)}</div>
+      <div className="prompts">{(isDemo ? questions : liveQuestions).map(question => <button type="button" key={question} disabled={pending} onClick={() => void ask(question)}>{question}</button>)}</div>
       <form className="chat-form" onSubmit={submit}>
         <input aria-label="상담 질문" value={input} onChange={event => setInput(event.target.value)} placeholder="궁금한 점을 입력해 주세요" maxLength={300} disabled={pending} />
         <button className="send-button" type="submit" aria-label="질문 전송" disabled={pending || !input.trim()}><Send size={17} /></button>

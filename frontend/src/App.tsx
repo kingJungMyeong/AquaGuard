@@ -21,7 +21,7 @@ const pages = {
   dashboard: { label: '대시보드', icon: LayoutDashboard, title: '통합 모니터링 대시보드', description: '양식장별 해양환경과 위험 현황을 확인하세요.' },
   farms: { label: '양식장 관리', icon: Fish, title: '양식장 관리', description: '등록된 데모 양식장을 선택하고 위치와 어종을 확인하세요.' },
   forecast: { label: '위험 예측', icon: ChartNoAxesCombined, title: '위험 예측', description: '선택한 양식장의 위험 근거와 수온 추세를 확인하세요.' },
-  chat: { label: 'AI 상담', icon: MessageSquare, title: 'AI 양식장 상담', description: '선택한 양식장의 테스트 데이터를 질문해 보세요.' },
+  chat: { label: 'AI 상담', icon: MessageSquare, title: 'AI 양식장 상담', description: '해양환경, 위험도, 수온 전망과 대응 지침을 질문해 보세요.' },
   analysis: { label: '데이터 분석', icon: ChartColumnIncreasing, title: '데이터 분석', description: '양식장 관측지표와 선택한 관측소의 모델 검증 결과를 확인하세요.' },
 }
 

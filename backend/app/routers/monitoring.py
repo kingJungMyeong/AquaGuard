@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, get_args
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -18,6 +18,7 @@ from app.models.monitoring import (
     FarmRecord, FarmSummary, Forecast, RiskAssessment, Species, SpeciesCatalog,
 )
 from app.services.chat import answer_question
+from app.services.live_risk import assess_live, red_tide_status
 from app.services.risk import DEMO_RULE_NOTE, DEMO_RULES, assess_risk, observation_freshness
 
 router = APIRouter(prefix="/api")
@@ -162,35 +163,40 @@ def species_catalog(snapshot: Snapshot) -> ApiResponse[SpeciesCatalog]:
     return ApiResponse(meta=mode_metadata(snapshot), data=data)
 
 
+def live_alert_items(snapshot, live, farm_id, *, persist=False):
+    items = []
+    for farm in snapshot.farms:
+        if farm_id is not None and farm.id != farm_id:
+            continue
+        environment = live_environment(live, farm)
+        assessment = (live_risk(farm, None, environment, live.now) if persist
+                      else assess_live(farm, None, environment, live.now))
+        for factor in assessment.factors:
+            reading = (environment.readings or {}).get(factor.metric)
+            if reading:
+                observed = reading.observedAt
+            elif factor.metric == "redTide":
+                notice = red_tide_status(farm, environment.notices or [], live.now)
+                if not notice or notice.issuedAt is None:
+                    continue
+                observed = notice.issuedAt
+            else:
+                continue
+            items.append(FarmAlert(id=f"live-{farm.id}-{factor.metric}-{int(observed.timestamp())}",
+                                   farmId=farm.id, title=f"{farm.city} · 관측 참고 알림",
+                                   detail=factor.reason, happenedAt=observed,
+                                   severity=factor.severity, kind=factor.metric))
+    return sorted(items, key=lambda item: item.happenedAt, reverse=True)
+
+
 @router.get("/alerts", summary="위험 테스트 알림 목록")
 def alerts(snapshot: Snapshot, live: Live, farm_id: str | None = None) -> ApiResponse[list[FarmAlert]]:
     if farm_id is not None:
         require_farm(snapshot, farm_id)
     if live is not None:
-        items = []
-        for farm in snapshot.farms:
-            if farm_id is not None and farm.id != farm_id:
-                continue
-            environment = live_environment(live, farm)
-            assessment = live_risk(farm, None, environment, live.now)
-            for factor in assessment.factors:
-                reading = (environment.readings or {}).get(factor.metric)
-                if reading:
-                    observed = reading.observedAt
-                elif factor.metric == "redTide":
-                    from app.services.live_risk import red_tide_status
-                    notice = red_tide_status(farm, environment.notices or [], live.now)
-                    if not notice or notice.issuedAt is None:
-                        continue
-                    observed = notice.issuedAt
-                else:
-                    continue
-                items.append(FarmAlert(id=f"live-{farm.id}-{factor.metric}-{int(observed.timestamp())}",
-                                       farmId=farm.id, title=f"{farm.city} · 관측 참고 알림",
-                                       detail=factor.reason, happenedAt=observed,
-                                       severity=factor.severity, kind=factor.metric))
+        items = live_alert_items(snapshot, live, farm_id, persist=True)
         write_alerts(items)
-        return ApiResponse(meta=live_metadata(live), data=sorted(items, key=lambda item: item.happenedAt, reverse=True))
+        return ApiResponse(meta=live_metadata(live), data=items)
     result = sorted(
         (alert for alert in snapshot.alerts if farm_id is None or alert.farmId == farm_id),
         key=lambda alert: alert.happenedAt,
@@ -213,10 +219,12 @@ def chat(request: ChatRequest, snapshot: Snapshot, live: Live) -> ApiResponse[Ch
     if live is not None:
         environment = live_environment(live, farm)
         readings = environment.readings or {}
-        tools = FarmTools(snapshot, live, farm, request.species, lambda farm_id: alerts(snapshot, live, farm_id).data)
+        requested_species = [name for name in get_args(Species) if name in request.question]
+        species = requested_species[0] if len(requested_species) == 1 else request.species
+        tools = FarmTools(snapshot, live, farm, species, lambda farm_id: live_alert_items(snapshot, live, farm_id))
         agent = respond(tools, request)
         if agent is not None:
-            result = ChatAnswer(farmId=farm.id, species=request.species or farm.species, **agent)
+            result = ChatAnswer(farmId=farm.id, species=species or farm.species, **agent)
             missing = Environment.model_validate(environment.model_dump()).missing_fields()
             return ApiResponse(meta=live_metadata(live, missing=missing, has_data=bool(readings),
                                                   readings=readings.values()), data=result)
